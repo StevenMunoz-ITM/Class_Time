@@ -1,6 +1,7 @@
 ﻿using Shared;
 
-var response = string.Empty;
+var answer = string.Empty;
+var options = new List<string> { "S", "N" };
 do
 {
     try 
@@ -19,9 +20,13 @@ do
     {
         Console.WriteLine(ex.Message);  
     }
-    
-    
+    do
+    {
+        answer = ConsoleExtensions.GetValidOptions("Desea continuar [S/N]?",options);
+    } while (!options.Any(x => x.Equals(answer, StringComparison.CurrentCultureIgnoreCase)));
+   
+
     Console.Write("Desea continuar [S/N]?");
-    response = Console.ReadLine()!.ToUpper();
-} while (response == "S");
+    
+} while (answer!.Equals("S", StringComparison.CurrentCultureIgnoreCase));
               
